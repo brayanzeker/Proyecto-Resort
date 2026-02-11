@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Costa Resort - Panel Principal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-brand h1 {
+            font-size: 24px;
+            margin: 0;
+        }
+
+        .nav-brand .emoji {
+            font-size: 30px;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .welcome-section {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .welcome-title {
+            font-size: 32px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .welcome-subtitle {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .card-content {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .profile-section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .profile-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .profile-item {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .profile-label {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .profile-value {
+            font-size: 16px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-cliente {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .badge-admin {
+            background: #fef08a;
+            color: #854d0e;
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            text-align: center;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .session-info {
+            background: #eef;
+            border: 2px solid #33c;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            color: #33c;
+            font-size: 13px;
+        }
+
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid #667eea;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: #667eea;
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* MODAL STYLES */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 15px;
+        }
+
+        .modal-header h2 {
+            color: #667eea;
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group.checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group.checkbox input {
+            width: auto;
+            margin: 0;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* RESERVAS SECTION */
+        .reservas-section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .reservas-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .reservas-empty {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+
+        .reservas-empty-icon {
+            font-size: 48px;
+            margin: 20px 0;
+        }
+
+        .reservas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .reserva-card {
+            background: #f9f9f9;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        .reserva-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .reserva-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+
+        .reserva-id {
+            font-size: 12px;
+            color: #999;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .reserva-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .reserva-status.pendiente {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .reserva-status.confirmada {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .reserva-status.cancelada {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .reserva-dates {
+            margin: 15px 0;
+            padding: 12px;
+            background: white;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .reserva-dates-label {
+            color: #999;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .reserva-info-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+            font-size: 14px;
+        }
+
+        .reserva-info-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .reserva-info-value {
+            color: #333;
+            font-weight: 600;
+        }
+
+        .reserva-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-small {
+            flex: 1;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-small-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-small-primary:hover {
+            background: #764ba2;
+        }
+
+        .btn-small-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-small-danger:hover {
+            background: #dc2626;
+        }
+
+        .alert-message {
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border-left: 4px solid #10b981;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 4px solid #ef4444;
+        }
+
+        .alert-info {
+            background: #dbeafe;
+            color: #1e40af;
+            border-left: 4px solid #3b82f6;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+                padding: 20px;
+            }
+
+            .nav-menu {
+                width: 100%;
+            }
+
+            .container {
+                padding: 20px 15px;
+            }
+
+            .welcome-section {
+                padding: 20px;
+            }
+
+            .welcome-title {
+                font-size: 24px;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                padding: 25px;
+            }
+
+            .reservas-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #999;
+            font-size: 13px;
+            border-top: 1px solid #e0e0e0;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="emoji">🏨</span>
+            <h1>Costa Resort</h1>
+        </div>
+        <div class="nav-menu">
+            <div class="user-info">
+                <div class="user-avatar" id="avatarUsuario">J</div>
+                <div>
+                    <div style="font-weight: 600; font-size: 14px;" id="nombreUsuario">Usuario</div>
+                    <div style="font-size: 12px; opacity: 0.8;" id="rolUsuario">cliente</div>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="handleLogout()">
+                Cerrar Sesión
+            </button>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <div class="container">
+        <div class="welcome-section">
+            <h2 class="welcome-title" id="welcomeMessage">¡Bienvenido!</h2>
+            <p class="welcome-subtitle">
+                Estás conectado al sistema de reservas de Costa Resort
+            </p>
+            <div class="session-info" id="sessionInfo">
+                ℹ️ Sesión iniciada | Puedes gestionar tus reservas desde aquí
+            </div>
+        </div>
+
+        <!-- Estadísticas -->
+        <div class="stats-section">
+            <div class="stat-card">
+                <div class="stat-label">Reservas Activas</div>
+                <div class="stat-number" id="reservasActivas">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Ingresos Totales</div>
+                <div class="stat-number" id="ingresosTotales">$0.00</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Usuarios Registrados</div>
+                <div class="stat-number" id="usuariosRegistrados">0</div>
+            </div>
+        </div>
+
+        <!-- Tarjetas de Funcionalidades -->
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-icon">📋</div>
+                <h3 class="card-title">Mis Reservas</h3>
+                <p class="card-content">
+                    Ve y gestiona todas tus reservas de habitaciones en Costa Resort.
+                </p>
+                <button class="btn btn-primary" onclick="mostrarMisReservas()">
+                    Ver Reservas
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🛏️</div>
+                <h3 class="card-title">Nueva Reserva</h3>
+                <p class="card-content">
+                    Crea una nueva reserva seleccionando tus fechas y tipo de habitación.
+                </p>
+                <button class="btn btn-primary" onclick="abrirFormularioReserva()">
+                    Reservar Ahora
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">👤</div>
+                <h3 class="card-title">Mi Perfil</h3>
+                <p class="card-content">
+                    Actualiza tu información personal y preferencias de cuenta.
+                </p>
+                <button class="btn btn-primary" onclick="abrirEditarPerfil()">
+                    Editar Perfil
+                </button>
+            </div>
+        </div>
+
+        <!-- Sección de Mis Reservas -->
+        <div class="reservas-section" id="seccionMisReservas" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                <h2 class="reservas-title">Mis Reservas</h2>
+                <button class="btn btn-primary" onclick="cerrarSeccionReservas()"
+                    style="padding: 10px 20px; width: auto;">
+                    ← Volver
+                </button>
+            </div>
+            <div id="contenidoMisReservas">
+                <div class="reservas-empty">
+                    <div class="reservas-empty-icon">📋</div>
+                    <p>No tienes reservas en este momento</p>
+                    <button class="btn btn-primary" onclick="cerrarSeccionReservas(); abrirFormularioReserva();"
+                        style="margin-top: 20px; width: 200px;">
+                        Crear Primera Reserva
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de Nueva Reserva -->
+        <div class="modal" id="modalReserva">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>🛏️ Nueva Reserva</h2>
+                    <button class="close-btn" onclick="cerrarFormularioReserva()">×</button>
+                </div>
+
+                <div id="mensajeReserva"></div>
+
+                <form id="formularioReserva" onsubmit="guardarReserva(event)">
+                    <div class="form-group">
+                        <label for="fechaEntrada">📅 Fecha de Entrada</label>
+                        <input type="date" id="fechaEntrada" required min="">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fechaSalida">📅 Fecha de Salida</label>
+                        <input type="date" id="fechaSalida" required min="">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="numeroPersonas">👥 Número de Personas</label>
+                        <input type="number" id="numeroPersonas" min="1" max="10" value="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="numeroHabitaciones">🏠 Número de Habitaciones</label>
+                        <input type="number" id="numeroHabitaciones" min="1" max="5" value="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tipoHabitacion">🛎️ Tipo de Habitación</label>
+                        <select id="tipoHabitacion" required>
+                            <option value="">-- Selecciona un tipo --</option>
+                            <option value="simple">Simple ($80 por noche)</option>
+                            <option value="doble">Doble ($120 por noche)</option>
+                            <option value="suite">Suite ($200 por noche)</option>
+                            <option value="deluxe">Deluxe ($300 por noche)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="conMascotas" value="si">
+                        <label for="conMascotas" style="margin: 0;">🐾 ¿Hospedarte con mascotas?</label>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notasEspeciales">📝 Notas Especiales (Opcional)</label>
+                        <textarea id="notasEspeciales" rows="3"
+                            placeholder="Cuéntanos sobre requisitos especiales..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        ✓ Crear Reserva
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Sección de Perfil -->
+        <div class="profile-section">
+            <h2 class="profile-title">Información de Cuenta</h2>
+            <div class="profile-grid">
+                <div class="profile-item">
+                    <div class="profile-label">👤 Nombre</div>
+                    <div class="profile-value" id="profileNombre">-</div>
+                </div>
+                <div class="profile-item">
+                    <div class="profile-label">📧 Correo</div>
+                    <div class="profile-value" id="profileCorreo">-</div>
+                </div>
+                <div class="profile-item">
+                    <div class="profile-label">🔐 Rol</div>
+                    <div class="profile-value">
+                        <span class="badge" id="profileRol">-</span>
+                    </div>
+                </div>
+                <div class="profile-item">
+                    <div class="profile-label">📅 Login</div>
+                    <div class="profile-value" id="profileLogin">-</div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-success" onclick="mostrarDatosEnConsola()">
+                    📊 Ver Datos en Consola
+                </button>
+                <button class="btn btn-danger" onclick="handleLogout()">
+                    🚪 Cerrar Sesión
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Editar Reserva -->
+    <div class="modal" id="modalEditarReserva">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>✏️ Editar Reserva</h2>
+                <button class="close-btn" onclick="cerrarEditarReserva()">×</button>
+            </div>
+
+            <div id="mensajeEditarReserva"></div>
+
+            <form id="formularioEditarReserva" onsubmit="guardarEdicionReserva(event)">
+                <div class="form-group">
+                    <label for="editFechaEntrada">📅 Fecha de Entrada</label>
+                    <input type="date" id="editFechaEntrada" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editFechaSalida">📅 Fecha de Salida</label>
+                    <input type="date" id="editFechaSalida" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editNumeroPersonas">👥 Número de Personas</label>
+                    <input type="number" id="editNumeroPersonas" min="1" max="10" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editNumeroHabitaciones">🏠 Número de Habitaciones</label>
+                    <input type="number" id="editNumeroHabitaciones" min="1" max="5" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editTipoHabitacion">🛎️ Tipo de Habitación</label>
+                    <select id="editTipoHabitacion" required>
+                        <option value="">-- Selecciona un tipo --</option>
+                        <option value="simple">Simple ($80 por noche)</option>
+                        <option value="doble">Doble ($120 por noche)</option>
+                        <option value="suite">Suite ($200 por noche)</option>
+                        <option value="deluxe">Deluxe ($300 por noche)</option>
+                    </select>
+                </div>
+
+                <div class="form-group checkbox">
+                    <input type="checkbox" id="editConMascotas">
+                    <label for="editConMascotas" style="margin: 0;">🐾 ¿Hospedarte con mascotas?</label>
+                </div>
+
+                <div class="form-group">
+                    <label for="editNotasEspeciales">📝 Notas Especiales (Opcional)</label>
+                    <textarea id="editNotasEspeciales" rows="3"
+                        placeholder="Cuéntanos sobre requisitos especiales..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    ✓ Guardar Cambios
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Editar Perfil -->
+    <div class="modal" id="modalEditarPerfil">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>👤 Editar Perfil</h2>
+                <button class="close-btn" onclick="cerrarEditarPerfil()">×</button>
+            </div>
+
+            <div id="mensajeEditarPerfil"></div>
+
+            <form id="formularioEditarPerfil" onsubmit="guardarEdicionPerfil(event)">
+                <div class="form-group">
+                    <label for="editNombre">👤 Nombre Completo</label>
+                    <input type="text" id="editNombre" required placeholder="Tu nombre">
+                </div>
+
+                <div class="form-group">
+                    <label for="editCorreo">📧 Correo Electrónico</label>
+                    <input type="email" id="editCorreo" required placeholder="tu@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="editContraseña">🔐 Nueva Contraseña (Opcional)</label>
+                    <input type="password" id="editContraseña" placeholder="Dejar en blanco para no cambiar">
+                </div>
+
+                <div class="form-group">
+                    <label for="editConfirmarContraseña">🔐 Confirmar Contraseña</label>
+                    <input type="password" id="editConfirmarContraseña" placeholder="Confirmar nueva contraseña">
+                </div>
+
+                <div
+                    style="background: #eef; padding: 15px; border-radius: 6px; margin-bottom: 20px; color: #33c; font-size: 13px;">
+                    <strong>ℹ️ Nota:</strong> Si cambias tu contraseña, necesitarás iniciar sesión de nuevo con la nueva
+                    contraseña.
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    ✓ Guardar Cambios
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>© 2026 Costa Resort. Sistema de Gestión de Reservas.</p>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        // ============ INICIALIZACIÓN ============
+
+        window.addEventListener('DOMContentLoaded', function () {
+            inicializarAutenticacion();
+
+            // Verificar sesión
+            const usuarioActual = obtenerUsuarioActual();
+            if (!usuarioActual) {
+                // No hay sesión, redirigir a login
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Cargar datos del usuario
+            cargarDatosUsuario(usuarioActual);
+            cargarEstadisticas();
+            crearEstructuraReservas();
+
+            // Establecer fechas mínimas en los inputs
+            establecerFechasMinimas();
+        });
+
+        // ============ GESTIÓN DE RESERVAS ============
+
+        /**
+         * Inicializa la estructura de reservas en localStorage si no existe
+         */
+        function crearEstructuraReservas() {
+            if (!localStorage.getItem('reservas')) {
+                localStorage.setItem('reservas', JSON.stringify([]));
+            }
+        }
+
+        /**
+         * Abre el formulario de nueva reserva
+         */
+        function abrirFormularioReserva() {
+            const modal = document.getElementById('modalReserva');
+            modal.classList.add('active');
+
+            // Limpiar formulario
+            document.getElementById('formularioReserva').reset();
+            document.getElementById('mensajeReserva').innerHTML = '';
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        /**
+         * Cierra el formulario de nueva reserva
+         */
+        function cerrarFormularioReserva() {
+            const modal = document.getElementById('modalReserva');
+            modal.classList.remove('active');
+            document.getElementById('mensajeReserva').innerHTML = '';
+        }
+
+        /**
+         * Establece las fechas mínimas en los inputs de fecha (hoy)
+         */
+        function establecerFechasMinimas() {
+            const hoy = new Date();
+            const fechaFormato = hoy.toISOString().split('T')[0];
+            document.getElementById('fechaEntrada').setAttribute('min', fechaFormato);
+            document.getElementById('fechaSalida').setAttribute('min', fechaFormato);
+        }
+
+        /**
+         * Valida los datos del formulario
+         */
+        function validarFormularioReserva(datos) {
+            const errores = [];
+
+            // Validar que las fechas sean válidas
+            const entrada = new Date(datos.fechaEntrada);
+            const salida = new Date(datos.fechaSalida);
+
+            if (entrada >= salida) {
+                errores.push('La fecha de salida debe ser posterior a la fecha de entrada');
+            }
+
+            // Validar que sea al menos una noche
+            const diferencia = salida - entrada;
+            if (diferencia < 86400000) { // 24 horas en milisegundos
+                errores.push('La reserva debe ser por al menos 1 noche');
+            }
+
+            // Validar personas
+            if (datos.numeroPersonas < 1 || datos.numeroPersonas > 10) {
+                errores.push('El número de personas debe estar entre 1 y 10');
+            }
+
+            // Validar habitaciones
+            if (datos.numeroHabitaciones < 1 || datos.numeroHabitaciones > 5) {
+                errores.push('El número de habitaciones debe estar entre 1 y 5');
+            }
+
+            // Validar tipo de habitación
+            if (!['simple', 'doble', 'suite', 'deluxe'].includes(datos.tipoHabitacion)) {
+                errores.push('Debes seleccionar un tipo de habitación');
+            }
+
+            return {
+                valido: errores.length === 0,
+                errores: errores
+            };
+        }
+
+        /**
+         * Calcula el precio según el tipo de habitación
+         */
+        function calcularPrecio(tipoHabitacion, noches) {
+            const precios = {
+                'simple': 80,
+                'doble': 120,
+                'suite': 200,
+                'deluxe': 300
+            };
+            return (precios[tipoHabitacion] || 0) * noches;
+        }
+
+        /**
+         * Guarda una nueva reserva
+         */
+        function guardarReserva(event) {
+            event.preventDefault();
+
+            const datos = {
+                fechaEntrada: document.getElementById('fechaEntrada').value,
+                fechaSalida: document.getElementById('fechaSalida').value,
+                numeroPersonas: parseInt(document.getElementById('numeroPersonas').value),
+                numeroHabitaciones: parseInt(document.getElementById('numeroHabitaciones').value),
+                tipoHabitacion: document.getElementById('tipoHabitacion').value,
+                conMascotas: document.getElementById('conMascotas').checked,
+                notasEspeciales: document.getElementById('notasEspeciales').value
+            };
+
+            // Validar
+            const validacion = validarFormularioReserva(datos);
+            const mensajeDiv = document.getElementById('mensajeReserva');
+
+            if (!validacion.valido) {
+                mensajeDiv.innerHTML = `
+                    <div class="alert-message alert-error">
+                        <strong>❌ Errores en el formulario:</strong><br>
+                        ${validacion.errores.map(e => '• ' + e).join('<br>')}
+                    </div>
+                `;
+                window.scrollTo(0, 0);
+                return;
+            }
+
+            // Calcular noches y precio
+            const entrada = new Date(datos.fechaEntrada);
+            const salida = new Date(datos.fechaSalida);
+            const noches = Math.ceil((salida - entrada) / (1000 * 60 * 60 * 24));
+            const precioTotal = calcularPrecio(datos.tipoHabitacion, noches);
+
+            // Crear objeto de reserva
+            const usuario = obtenerUsuarioActual();
+            const reserva = {
+                id: generarIdReserva(),
+                usuarioId: usuario.id,
+                usuarioNombre: usuario.nombre,
+                usuarioCorreo: usuario.correo,
+                ...datos,
+                noches: noches,
+                precioTotal: precioTotal,
+                estado: 'confirmada',
+                fechaCreacion: new Date().toISOString()
+            };
+
+            // Guardar en localStorage
+            const reservas = JSON.parse(localStorage.getItem('reservas') || '[]');
+            reservas.push(reserva);
+            localStorage.setItem('reservas', JSON.stringify(reservas));
+
+            // Mostrar mensaje de éxito
+            mensajeDiv.innerHTML = `
+                <div class="alert-message alert-success">
+                    <strong>✓ ¡Reserva creada exitosamente!</strong><br>
+                    <small>ID: #${reserva.id}</small><br>
+                    <small>${noches} noche(s) · $${precioTotal.toFixed(2)}</small>
+                </div>
+            `;
+
+            // Limpiar formulario
+            document.getElementById('formularioReserva').reset();
+
+            // Cerrar modal después de 2 segundos
+            setTimeout(() => {
+                cerrarFormularioReserva();
+                cargarEstadisticas();
+                // Mostrar mis reservas automáticamente
+                mostrarMisReservas();
+            }, 2000);
+        }
+
+        /**
+         * Genera un ID único para la reserva
+         */
+        function generarIdReserva() {
+            return Math.random().toString(36).substring(2, 11).toUpperCase();
+        }
+
+        /**
+         * Obtiene todas las reservas del usuario actual
+         */
+        function obtenerMisReservas() {
+            const usuario = obtenerUsuarioActual();
+            const reservas = JSON.parse(localStorage.getItem('reservas') || '[]');
+            return reservas.filter(r => r.usuarioId === usuario.id);
+        }
+
+        /**
+         * Muestra la sección de "Mis Reservas"
+         */
+        function mostrarMisReservas() {
+            // Ocultar otros elementos
+            document.querySelector('.welcome-section').style.display = 'none';
+            document.querySelector('.stats-section').style.display = 'none';
+            document.querySelector('.card-grid').style.display = 'none';
+            document.querySelector('.profile-section').style.display = 'none';
+
+            // Mostrar sección de reservas
+            const seccion = document.getElementById('seccionMisReservas');
+            seccion.style.display = 'block';
+
+            const misReservas = obtenerMisReservas();
+            const contenido = document.getElementById('contenidoMisReservas');
+
+            if (misReservas.length === 0) {
+                contenido.innerHTML = `
+                    <div class="reservas-empty">
+                        <div class="reservas-empty-icon">📋</div>
+                        <p>No tienes reservas en este momento</p>
+                        <button class="btn btn-primary" onclick="cerrarSeccionReservas(); abrirFormularioReserva();" style="margin-top: 20px; width: 200px;">
+                            Crear Primera Reserva
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            // Mostrar tarjetas de reservas
+            let html = '<div class="reservas-grid">';
+
+            misReservas.forEach(reserva => {
+                const entrada = new Date(reserva.fechaEntrada);
+                const salida = new Date(reserva.fechaSalida);
+                const fechaEntradaFormato = entrada.toLocaleDateString('es-ES',
+                    { year: 'numeric', month: 'short', day: 'numeric' });
+                const fechaSalidaFormato = salida.toLocaleDateString('es-ES',
+                    { year: 'numeric', month: 'short', day: 'numeric' });
+
+                html += `
+                    <div class="reserva-card">
+                        <div class="reserva-header">
+                            <div class="reserva-id">Reserva #${reserva.id}</div>
+                            <div class="reserva-status ${reserva.estado}">
+                                ${reserva.estado === 'confirmada' ? '✓' : '⏳'} ${reserva.estado}
+                            </div>
+                        </div>
+
+                        <div class="reserva-dates">
+                            <div class="reserva-dates-label">📅 Fechas de Hospedaje</div>
+                            <div style="font-weight: 600; color: #333;">
+                                ${fechaEntradaFormato} → ${fechaSalidaFormato}
+                            </div>
+                            <div style="color: #999; font-size: 13px; margin-top: 5px;">
+                                ${reserva.noches} noche(s)
+                            </div>
+                        </div>
+
+                        <div class="reserva-info-row">
+                            <span class="reserva-info-label">👥 Personas:</span>
+                            <span class="reserva-info-value">${reserva.numeroPersonas}</span>
+                        </div>
+
+                        <div class="reserva-info-row">
+                            <span class="reserva-info-label">🏠 Habitaciones:</span>
+                            <span class="reserva-info-value">${reserva.numeroHabitaciones}</span>
+                        </div>
+
+                        <div class="reserva-info-row">
+                            <span class="reserva-info-label">🛏️ Tipo:</span>
+                            <span class="reserva-info-value">${reserva.tipoHabitacion.charAt(0).toUpperCase() + reserva.tipoHabitacion.slice(1)}</span>
+                        </div>
+
+                        <div class="reserva-info-row">
+                            <span class="reserva-info-label">🐾 Mascotas:</span>
+                            <span class="reserva-info-value">${reserva.conMascotas ? 'Sí' : 'No'}</span>
+                        </div>
+
+                        <div class="reserva-info-row" style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #e0e0e0; font-size: 16px; font-weight: 700; color: #667eea;">
+                            <span>Precio Total:</span>
+                            <span>$${reserva.precioTotal.toFixed(2)}</span>
+                        </div>
+
+                        ${reserva.notasEspeciales ? `
+                            <div style="background: #fffacd; padding: 10px; border-radius: 4px; margin-top: 15px; font-size: 13px; color: #666;">
+                                <strong>📝 Notas:</strong> ${reserva.notasEspeciales}
+                            </div>
+                        ` : ''}
+
+                        <div class="reserva-actions">
+                            <button class="btn-small btn-small-primary" onclick="editarReserva('${reserva.id}')">
+                                ✏️ Editar
+                            </button>
+                            <button class="btn-small btn-small-danger" onclick="cancelarReserva('${reserva.id}')">
+                                ✗ Cancelar
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += '</div>';
+            contenido.innerHTML = html;
+        }
+
+        /**
+         * Cierra la sección de mis reservas
+         */
+        function cerrarSeccionReservas() {
+            // Mostrar elementos ocultos
+            document.querySelector('.welcome-section').style.display = 'block';
+            document.querySelector('.stats-section').style.display = 'grid';
+            document.querySelector('.card-grid').style.display = 'grid';
+            document.querySelector('.profile-section').style.display = 'block';
+
+            // Ocultar sección de reservas
+            document.getElementById('seccionMisReservas').style.display = 'none';
+        }
+
+        /**
+         * Edita una reserva existente
+         */
+        function editarReserva(reservaId) {
+            const misReservas = obtenerMisReservas();
+            const reserva = misReservas.find(r => r.id === reservaId);
+
+            if (!reserva) {
+                alert('❌ No se encontró la reserva');
+                return;
+            }
+
+            // Llenar formulario con datos de la reserva
+            document.getElementById('editFechaEntrada').value = reserva.fechaEntrada;
+            document.getElementById('editFechaSalida').value = reserva.fechaSalida;
+            document.getElementById('editNumeroPersonas').value = reserva.numeroPersonas;
+            document.getElementById('editNumeroHabitaciones').value = reserva.numeroHabitaciones;
+            document.getElementById('editTipoHabitacion').value = reserva.tipoHabitacion;
+            document.getElementById('editConMascotas').checked = reserva.conMascotas;
+            document.getElementById('editNotasEspeciales').value = reserva.notasEspeciales || '';
+
+            // Guardar ID de la reserva a editar
+            document.getElementById('formularioEditarReserva').dataset.reservaId = reservaId;
+
+            // Abrir modal
+            const modal = document.getElementById('modalEditarReserva');
+            modal.classList.add('active');
+            document.getElementById('mensajeEditarReserva').innerHTML = '';
+            window.scrollTo(0, 0);
+        }
+
+        /**
+         * Cierra el modal de editar reserva
+         */
+        function cerrarEditarReserva() {
+            const modal = document.getElementById('modalEditarReserva');
+            modal.classList.remove('active');
+            document.getElementById('mensajeEditarReserva').innerHTML = '';
+        }
+
+        /**
+         * Guarda los cambios de una reserva editada
+         */
+        function guardarEdicionReserva(event) {
+            event.preventDefault();
+
+            const reservaId = event.target.dataset.reservaId;
+            const datos = {
+                fechaEntrada: document.getElementById('editFechaEntrada').value,
+                fechaSalida: document.getElementById('editFechaSalida').value,
+                numeroPersonas: parseInt(document.getElementById('editNumeroPersonas').value),
+                numeroHabitaciones: parseInt(document.getElementById('editNumeroHabitaciones').value),
+                tipoHabitacion: document.getElementById('editTipoHabitacion').value,
+                conMascotas: document.getElementById('editConMascotas').checked,
+                notasEspeciales: document.getElementById('editNotasEspeciales').value
+            };
+
+            // Validar
+            const validacion = validarFormularioReserva(datos);
+            const mensajeDiv = document.getElementById('mensajeEditarReserva');
+
+            if (!validacion.valido) {
+                mensajeDiv.innerHTML = `
+                    <div class="alert-message alert-error">
+                        <strong>❌ Errores en el formulario:</strong><br>
+                        ${validacion.errores.map(e => '• ' + e).join('<br>')}
+                    </div>
+                `;
+                window.scrollTo(0, 0);
+                return;
+            }
+
+            // Calcular noches y precio
+            const entrada = new Date(datos.fechaEntrada);
+            const salida = new Date(datos.fechaSalida);
+            const noches = Math.ceil((salida - entrada) / (1000 * 60 * 60 * 24));
+            const precioTotal = calcularPrecio(datos.tipoHabitacion, noches);
+
+            // Obtener reservas y actualizar
+            const reservas = JSON.parse(localStorage.getItem('reservas') || '[]');
+            const indice = reservas.findIndex(r => r.id === reservaId);
+
+            if (indice === -1) {
+                mensajeDiv.innerHTML = `
+                    <div class="alert-message alert-error">
+                        <strong>❌ Reserva no encontrada</strong>
+                    </div>
+                `;
+                return;
+            }
+
+            // Actualizar reserva
+            reservas[indice] = {
+                ...reservas[indice],
+                ...datos,
+                noches: noches,
+                precioTotal: precioTotal
+            };
+
+            localStorage.setItem('reservas', JSON.stringify(reservas));
+
+            // Mostrar mensaje de éxito
+            mensajeDiv.innerHTML = `
+                <div class="alert-message alert-success">
+                    <strong>✓ ¡Reserva actualizada exitosamente!</strong><br>
+                    <small>${noches} noche(s) · $${precioTotal.toFixed(2)}</small>
+                </div>
+            `;
+
+            // Cerrar modal después de 2 segundos
+            setTimeout(() => {
+                cerrarEditarReserva();
+                cargarEstadisticas();
+                mostrarMisReservas();
+            }, 2000);
+        }
+
+        /**
+         * Cancela una reserva
+         */
+        function cancelarReserva(reservaId) {
+            if (!confirm('¿Estás seguro de que deseas cancelar esta reserva?\n\nEsta acción no se puede deshacer.')) {
+                return;
+            }
+
+            const reservas = JSON.parse(localStorage.getItem('reservas') || '[]');
+            const indice = reservas.findIndex(r => r.id === reservaId);
+
+            if (indice !== -1) {
+                reservas[indice].estado = 'cancelada';
+                localStorage.setItem('reservas', JSON.stringify(reservas));
+
+                alert('✓ Reserva #' + reservaId + ' ha sido cancelada');
+                mostrarMisReservas();
+            }
+        }
+
+        // ============ EDICIÓN DE PERFIL ============
+
+        /**
+         * Abre el modal para editar perfil
+         */
+        function abrirEditarPerfil() {
+            const usuario = obtenerUsuarioActual();
+
+            // Llenar formulario con datos actuales
+            document.getElementById('editNombre').value = usuario.nombre;
+            document.getElementById('editCorreo').value = usuario.correo;
+            document.getElementById('editContraseña').value = '';
+            document.getElementById('editConfirmarContraseña').value = '';
+
+            // Abrir modal
+            const modal = document.getElementById('modalEditarPerfil');
+            modal.classList.add('active');
+            document.getElementById('mensajeEditarPerfil').innerHTML = '';
+            window.scrollTo(0, 0);
+        }
+
+        /**
+         * Cierra el modal de editar perfil
+         */
+        function cerrarEditarPerfil() {
+            const modal = document.getElementById('modalEditarPerfil');
+            modal.classList.remove('active');
+            document.getElementById('mensajeEditarPerfil').innerHTML = '';
+        }
+
+        /**
+         * Valida los cambios del perfil
+         */
+        function validarEdicionPerfil(datos) {
+            const errores = [];
+
+            // Validar nombre
+            if (!datos.nombre || datos.nombre.trim().length === 0) {
+                errores.push('El nombre no puede estar vacío');
+            }
+
+            if (datos.nombre.trim().length < 3) {
+                errores.push('El nombre debe tener al menos 3 caracteres');
+            }
+
+            // Validar email
+            if (!validarEmail(datos.correo)) {
+                errores.push('El email no es válido');
+            }
+
+            // Si va a cambiar contraseña, validar
+            if (datos.contraseña && datos.contraseña.length > 0) {
+                if (datos.contraseña.length < 6) {
+                    errores.push('La contraseña debe tener al menos 6 caracteres');
+                }
+
+                if (datos.contraseña !== datos.confirmar) {
+                    errores.push('Las contraseñas no coinciden');
+                }
+
+                // Validar fortaleza
+                const evaluacion = evaluarSeguridad(datos.contraseña);
+                if (!evaluacion.esSegura) {
+                    errores.push('La contraseña debe contener mayúscula y número');
+                }
+            }
+
+            return {
+                valido: errores.length === 0,
+                errores: errores
+            };
+        }
+
+        /**
+         * Guarda los cambios del perfil
+         */
+        function guardarEdicionPerfil(event) {
+            event.preventDefault();
+
+            const datos = {
+                nombre: document.getElementById('editNombre').value.trim(),
+                correo: document.getElementById('editCorreo').value.trim().toLowerCase(),
+                contraseña: document.getElementById('editContraseña').value,
+                confirmar: document.getElementById('editConfirmarContraseña').value
+            };
+
+            // Validar
+            const validacion = validarEdicionPerfil(datos);
+            const mensajeDiv = document.getElementById('mensajeEditarPerfil');
+
+            if (!validacion.valido) {
+                mensajeDiv.innerHTML = `
+                    <div class="alert-message alert-error">
+                        <strong>❌ Errores en el formulario:</strong><br>
+                        ${validacion.errores.map(e => '• ' + e).join('<br>')}
+                    </div>
+                `;
+                window.scrollTo(0, 0);
+                return;
+            }
+
+            // Obtener usuario actual
+            const usuarioActual = obtenerUsuarioActual();
+            const usuarios = obtenerUsuarios();
+
+            // Verificar que el nuevo email sea único (si cambió)
+            if (datos.correo !== usuarioActual.correo) {
+                const emailExiste = usuarios.some(u => u.correo === datos.correo);
+                if (emailExiste) {
+                    mensajeDiv.innerHTML = `
+                        <div class="alert-message alert-error">
+                            <strong>❌ El correo electrónico ya está registrado</strong>
+                        </div>
+                    `;
+                    window.scrollTo(0, 0);
+                    return;
+                }
+            }
+
+            // Actualizar usuario en localStorage
+            const usuariosActualizado = usuarios.map(u => {
+                if (u.id === usuarioActual.id) {
+                    return {
+                        ...u,
+                        nombre: datos.nombre,
+                        correo: datos.correo,
+                        password_hash: datos.contraseña ? hashPassword(datos.contraseña) : u.password_hash
+                    };
+                }
+                return u;
+            });
+
+            localStorage.setItem('usuarios', JSON.stringify(usuariosActualizado));
+
+            // Actualizar usuario actual en sesión
+            const usuarioActualizado = {
+                ...usuarioActual,
+                nombre: datos.nombre,
+                correo: datos.correo
+            };
+            localStorage.setItem('usuarioActual', JSON.stringify(usuarioActualizado));
+
+            // Mostrar mensaje de éxito
+            mensajeDiv.innerHTML = `
+                <div class="alert-message alert-success">
+                    <strong>✓ ¡Perfil actualizado exitosamente!</strong><br>
+                    ${datos.contraseña ? '<small>⚠️ Tu contraseña ha sido actualizada. Si cierras la sesión, necesitarás iniciar con la nueva contraseña.</small>' : ''}
+                </div>
+            `;
+
+            // Recargar datos del usuario en la interfaz
+            setTimeout(() => {
+                cargarDatosUsuario(usuarioActualizado);
+                cerrarEditarPerfil();
+
+                if (datos.contraseña) {
+                    setTimeout(() => {
+                        alert('⚠️ Tu contraseña ha sido cambiada.\n\nLa próxima vez que inicies sesión, usa la nueva contraseña.');
+                    }, 500);
+                }
+            }, 1500);
+        }
+
+        // ============ USUARIOS Y ESTADÍSTICAS ============
+
+        /**
+         * Carga los datos del usuario en la interfaz
+         */
+        function cargarDatosUsuario(usuario) {
+            // Navbar
+            document.getElementById('nombreUsuario').textContent = usuario.nombre;
+            document.getElementById('rolUsuario').textContent = usuario.rol === 'admin' ? 'Administrador' : 'Cliente';
+
+            // Avatar (primera letra)
+            const iniciales = usuario.nombre.split(' ').map(n => n[0]).join('').toUpperCase();
+            document.getElementById('avatarUsuario').textContent = iniciales.substring(0, 1);
+
+            // Welcome message
+            const nombre = usuario.nombre.split(' ')[0];
+            document.getElementById('welcomeMessage').textContent = `¡Bienvenido, ${nombre}!`;
+            document.getElementById('sessionInfo').textContent =
+                `ℹ️ Sesión iniciada como ${usuario.rol === 'admin' ? 'Administrador' : 'Cliente'} | ${new Date(usuario.fechaLogin).toLocaleTimeString('es-ES')}`;
+
+            // Perfil
+            document.getElementById('profileNombre').textContent = usuario.nombre;
+            document.getElementById('profileCorreo').textContent = usuario.correo;
+
+            const badgeRol = document.getElementById('profileRol');
+            badgeRol.textContent = usuario.rol === 'admin' ? 'Administrador' : 'Cliente';
+            badgeRol.className = `badge badge-${usuario.rol}`;
+
+            const fechaLogin = new Date(usuario.fechaLogin);
+            document.getElementById('profileLogin').textContent =
+                fechaLogin.toLocaleString('es-ES', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+        }
+
+        /**
+         * Carga estadísticas del sistema
+         */
+        function cargarEstadisticas() {
+            const usuarioActual = obtenerUsuarioActual();
+            const usuarios = obtenerUsuarios();
+            const misReservas = obtenerMisReservas();
+
+            const totalUsuarios = usuarios.length;
+            const reservasActivas = misReservas.filter(r => r.estado === 'confirmada').length;
+            const ingresosTotales = misReservas
+                .filter(r => r.estado === 'confirmada')
+                .reduce((total, r) => total + (r.precioTotal || 0), 0);
+
+            document.getElementById('usuariosRegistrados').textContent = totalUsuarios;
+            document.getElementById('reservasActivas').textContent = reservasActivas;
+            document.getElementById('ingresosTotales').textContent = `$${ingresosTotales.toFixed(2)}`;
+        }
+
+        /**
+         * Cierra sesión del usuario
+         */
+        function handleLogout() {
+            if (confirm('¿Estás seguro de que deseas cerrar sesión?')) {
+                cerrarSesion();
+                window.location.href = 'login.html';
+            }
+        }
+
+        /**
+         * Muestra los datos en la consola
+         */
+        function mostrarDatosEnConsola() {
+            console.clear();
+            console.log('%c=== INFORMACIÓN DE SESIÓN ===', 'color: #667eea; font-weight: bold; font-size: 14px;');
+            console.log('Usuario Actual:', obtenerUsuarioActual());
+            console.log('Todos los Usuarios:', obtenerUsuarios());
+            console.log('%c=== MIS RESERVAS ===', 'color: #667eea; font-weight: bold; font-size: 14px;');
+            console.log('Mis Reservas:', obtenerMisReservas());
+            console.log('%c=== Puedes usar estas funciones: ===', 'color: #667eea; font-weight: bold; font-size: 14px;');
+            console.log('obtenerUsuarioActual()        - Obtiene usuario activo');
+            console.log('obtenerUsuarios()              - Obtiene todos los usuarios');
+            console.log('obtenerMisReservas()           - Obtiene mis reservas');
+            console.log('cerrarSesion()                 - Cierra la sesión');
+            console.log('iniciarSesion(correo, pass)    - Inicia sesión');
+            alert('📊 Abre la consola (F12) para ver toda la información');
+        }
+
+        // Cerrar modales al hacer clic fuera
+        window.addEventListener('click', function (event) {
+            const modalReserva = document.getElementById('modalReserva');
+            const modalEditarReserva = document.getElementById('modalEditarReserva');
+            const modalEditarPerfil = document.getElementById('modalEditarPerfil');
+
+            if (event.target === modalReserva) {
+                cerrarFormularioReserva();
+            }
+            if (event.target === modalEditarReserva) {
+                cerrarEditarReserva();
+            }
+            if (event.target === modalEditarPerfil) {
+                cerrarEditarPerfil();
+            }
+        });
+    </script>
+</body>
+
+</html>

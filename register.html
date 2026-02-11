@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Costa Resort - Crear Cuenta</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .register-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .back-button {
+            background: none;
+            border: none;
+            color: #667eea;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 5px;
+            margin-right: 10px;
+            transition: color 0.3s;
+        }
+
+        .back-button:hover {
+            color: #764ba2;
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #333;
+            margin: 0;
+        }
+
+        .subtitle {
+            color: #999;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        input::placeholder {
+            color: #bbb;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            margin-bottom: 0;
+        }
+
+        .password-strength {
+            margin-top: 8px;
+            display: flex;
+            gap: 4px;
+        }
+
+        .strength-bar {
+            flex: 1;
+            height: 4px;
+            background: #e0e0e0;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .strength-bar.fill {
+            background: #ca3b2a;
+        }
+
+        .strength-bar.fill.media {
+            background: #f59e0b;
+        }
+
+        .strength-bar.fill.fuerte {
+            background: #10b981;
+        }
+
+        .strength-text {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        .requirements {
+            background: #f9f9f9;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 8px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .requirement {
+            display: flex;
+            align-items: center;
+            margin: 5px 0;
+        }
+
+        .requirement-icon {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            margin-right: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .requirement-icon.pending {
+            background: #e0e0e0;
+            color: #999;
+        }
+
+        .requirement-icon.ok {
+            background: #10b981;
+            color: white;
+        }
+
+        .terms {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .terms input {
+            width: auto;
+            margin-right: 10px;
+            margin-top: 2px;
+            cursor: pointer;
+        }
+
+        .terms label {
+            margin: 0;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .button-group {
+            display: grid;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            text-align: center;
+            font-family: inherit;
+        }
+
+        .btn-register {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-register:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-register:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-back {
+            background: #f5f5f5;
+            color: #667eea;
+            border: 2px solid #e0e0e0;
+        }
+
+        .btn-back:hover {
+            background: #e0e7ff;
+            border-color: #667eea;
+        }
+
+        .message {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .message.error {
+            background-color: #fee;
+            color: #c33;
+            border-left: 4px solid #c33;
+        }
+
+        .message.success {
+            background-color: #efe;
+            color: #3c3;
+            border-left: 4px solid #3c3;
+        }
+
+        .message.info {
+            background-color: #eef;
+            color: #33c;
+            border-left: 4px solid #33c;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            color: #667eea;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #e0e0e0;
+            border-top-color: #667eea;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .register-card {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                margin-bottom: 20px;
+            }
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="register-card">
+            <!-- Header -->
+            <div class="header">
+                <button class="back-button" onclick="window.location.href='login.html'">←</button>
+                <div>
+                    <h1>Crear Cuenta</h1>
+                    <p class="subtitle">Únete a Costa Resort</p>
+                </div>
+            </div>
+
+            <!-- Mensaje de Error/Éxito -->
+            <div id="mensaje"></div>
+
+            <!-- Formulario de Registro -->
+            <form id="formularioRegistro" onsubmit="handleRegister(event)">
+                <!-- Nombre -->
+                <div class="form-group">
+                    <label for="nombre">Nombre Completo *</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Juan García López" required
+                        autocomplete="name">
+                </div>
+
+                <!-- Correo -->
+                <div class="form-group">
+                    <label for="correo">Correo Electrónico *</label>
+                    <input type="email" id="correo" name="correo" placeholder="tu@email.com" required
+                        autocomplete="email">
+                </div>
+
+                <!-- Contraseña -->
+                <div class="form-group">
+                    <label for="contraseña">Contraseña *</label>
+                    <input type="password" id="contraseña" name="contraseña" placeholder="••••••••" required
+                        autocomplete="new-password">
+
+                    <!-- Indicador de fortaleza -->
+                    <div class="password-strength" id="strengthIndicator">
+                        <div class="strength-bar"></div>
+                        <div class="strength-bar"></div>
+                        <div class="strength-bar"></div>
+                    </div>
+                    <div class="strength-text" id="strengthText">Fortaleza: débil</div>
+
+                    <!-- Requisitos -->
+                    <div class="requirements">
+                        <div class="requirement">
+                            <span class="requirement-icon pending" id="req1">†</span>
+                            <span>Mínimo 6 caracteres</span>
+                        </div>
+                        <div class="requirement">
+                            <span class="requirement-icon pending" id="req2">†</span>
+                            <span>Incluir mayúsculas</span>
+                        </div>
+                        <div class="requirement">
+                            <span class="requirement-icon pending" id="req3">†</span>
+                            <span>Incluir números</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Confirmar Contraseña -->
+                <div class="form-group">
+                    <label for="confirmarContraseña">Confirmar Contraseña *</label>
+                    <input type="password" id="confirmarContraseña" name="confirmarContraseña" placeholder="••••••••"
+                        required autocomplete="new-password">
+                </div>
+
+                <!-- Rol -->
+                <div class="form-group">
+                    <label for="rol">Tipo de Cuenta *</label>
+                    <select id="rol" name="rol" required>
+                        <option value="">-- Selecciona un tipo --</option>
+                        <option value="cliente" selected>Cliente (Huésped)</option>
+                        <option value="admin">Administrador</option>
+                    </select>
+                </div>
+
+                <!-- Términos -->
+                <div class="terms">
+                    <input type="checkbox" id="terminos" name="terminos" required>
+                    <label for="terminos">
+                        Acepto los términos y condiciones de Costa Resort
+                    </label>
+                </div>
+
+                <!-- Botones -->
+                <div class="button-group">
+                    <button type="submit" class="btn btn-register">
+                        Crear Cuenta
+                    </button>
+                    <button type="button" class="btn btn-back" onclick="window.location.href='login.html'">
+                        Volver al Login
+                    </button>
+                </div>
+
+                <div class="loading" id="loading">
+                    <span class="spinner"></span>
+                    Creando tu cuenta...
+                </div>
+            </form>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 Costa Resort. Todos los derechos reservados.</p>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        // Inicializar cuando carga la página
+        window.addEventListener('DOMContentLoaded', function () {
+            inicializarAutenticacion();
+
+            // Si ya hay sesión activa, redirigir
+            if (estaSesionActiva()) {
+                window.location.href = 'dashboard.html';
+            }
+
+            // Eventos para validación en tiempo real
+            const campoContraseña = document.getElementById('contraseña');
+            const campoConfirmar = document.getElementById('confirmarContraseña');
+
+            campoContraseña.addEventListener('input', validarContraseña);
+            campoConfirmar.addEventListener('input', validarCoincidencia);
+        });
+
+        /**
+         * Valida la fortaleza de la contraseña
+         */
+        function validarContraseña() {
+            const contraseña = document.getElementById('contraseña').value;
+            const resultado = evaluarSeguridad(contraseña);
+
+            // Actualizar indicador visual
+            const barras = document.querySelectorAll('.strength-bar');
+            const textoFortaleza = document.getElementById('strengthText');
+
+            barras.forEach(barra => {
+                barra.classList.remove('fill', 'media', 'fuerte');
+            });
+
+            if (contraseña.length > 0) {
+                if (resultado.fortaleza === 'fuerte') {
+                    barras[0].classList.add('fill', 'fuerte');
+                    barras[1].classList.add('fill', 'fuerte');
+                    barras[2].classList.add('fill', 'fuerte');
+                    textoFortaleza.textContent = '✓ Contraseña fuerte';
+                    textoFortaleza.style.color = '#10b981';
+                } else if (resultado.fortaleza === 'media') {
+                    barras[0].classList.add('fill', 'media');
+                    barras[1].classList.add('fill', 'media');
+                    textoFortaleza.textContent = '~ Contraseña media';
+                    textoFortaleza.style.color = '#f59e0b';
+                } else {
+                    barras[0].classList.add('fill');
+                    textoFortaleza.textContent = '✗ Contraseña débil';
+                    textoFortaleza.style.color = '#ca3b2a';
+                }
+            } else {
+                textoFortaleza.textContent = 'Fortaleza: débil';
+                textoFortaleza.style.color = '#999';
+            }
+
+            // Actualizar requisitos
+            actualizarRequisitos(contraseña);
+            validarCoincidencia();
+        }
+
+        /**
+         * Actualiza los requisitos visuales
+         */
+        function actualizarRequisitos(contraseña) {
+            const req1 = document.getElementById('req1');
+            const req2 = document.getElementById('req2');
+            const req3 = document.getElementById('req3');
+
+            // Requisito 1: mínimo 6 caracteres
+            if (contraseña.length >= 6) {
+                req1.classList.remove('pending');
+                req1.classList.add('ok');
+                req1.textContent = '✓';
+            } else {
+                req1.classList.remove('ok');
+                req1.classList.add('pending');
+                req1.textContent = '†';
+            }
+
+            // Requisito 2: mayúsculas
+            if (/[A-Z]/.test(contraseña)) {
+                req2.classList.remove('pending');
+                req2.classList.add('ok');
+                req2.textContent = '✓';
+            } else {
+                req2.classList.remove('ok');
+                req2.classList.add('pending');
+                req2.textContent = '†';
+            }
+
+            // Requisito 3: números
+            if (/[0-9]/.test(contraseña)) {
+                req3.classList.remove('pending');
+                req3.classList.add('ok');
+                req3.textContent = '✓';
+            } else {
+                req3.classList.remove('ok');
+                req3.classList.add('pending');
+                req3.textContent = '†';
+            }
+        }
+
+        /**
+         * Valida que las contraseñas coincidan
+         */
+        function validarCoincidencia() {
+            const contraseña = document.getElementById('contraseña').value;
+            const confirmar = document.getElementById('confirmarContraseña').value;
+
+            if (confirmar.length > 0) {
+                if (contraseña !== confirmar) {
+                    document.getElementById('confirmarContraseña').style.borderColor = '#ca3b2a';
+                    return false;
+                } else {
+                    document.getElementById('confirmarContraseña').style.borderColor = '#10b981';
+                    return true;
+                }
+            }
+            document.getElementById('confirmarContraseña').style.borderColor = '#e0e0e0';
+            return true;
+        }
+
+        /**
+         * Maneja el envío del formulario de registro
+         */
+        function handleRegister(event) {
+            event.preventDefault();
+
+            const nombre = document.getElementById('nombre').value.trim();
+            const correo = document.getElementById('correo').value.trim();
+            const contraseña = document.getElementById('contraseña').value;
+            const confirmar = document.getElementById('confirmarContraseña').value;
+            const rol = document.getElementById('rol').value;
+            const terminos = document.getElementById('terminos').checked;
+
+            // Validaciones
+            if (!nombre) {
+                mostrarMensaje('El nombre es obligatorio', 'error');
+                return;
+            }
+
+            if (!correo) {
+                mostrarMensaje('El correo es obligatorio', 'error');
+                return;
+            }
+
+            if (!validarEmail(correo)) {
+                mostrarMensaje('El correo no es válido', 'error');
+                return;
+            }
+
+            if (!contraseña) {
+                mostrarMensaje('La contraseña es obligatoria', 'error');
+                return;
+            }
+
+            if (contraseña.length < 6) {
+                mostrarMensaje('La contraseña debe tener mínimo 6 caracteres', 'error');
+                return;
+            }
+
+            if (contraseña !== confirmar) {
+                mostrarMensaje('Las contraseñas no coinciden', 'error');
+                return;
+            }
+
+            if (!rol) {
+                mostrarMensaje('Debes seleccionar un tipo de cuenta', 'error');
+                return;
+            }
+
+            if (!terminos) {
+                mostrarMensaje('Debes aceptar los términos y condiciones', 'error');
+                return;
+            }
+
+            // Mostrar loading
+            document.getElementById('loading').style.display = 'block';
+
+            // Intentar registrar (simular procesamiento 500ms)
+            setTimeout(() => {
+                document.getElementById('loading').style.display = 'none';
+
+                const resultado = registrarUsuario(nombre, correo, contraseña, rol);
+
+                if (resultado.success) {
+                    mostrarMensaje('✓ Cuenta creada exitosamente. Redirigiendo...', 'success');
+
+                    // Redirigir a login después de 2 segundos
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 2000);
+                } else {
+                    mostrarMensaje(resultado.mensaje, 'error');
+                }
+            }, 500);
+        }
+
+        /**
+         * Muestra un mensaje en la interfaz
+         */
+        function mostrarMensaje(texto, tipo) {
+            const mensajeDiv = document.getElementById('mensaje');
+            mensajeDiv.innerHTML = `<div class="message ${tipo}">${texto}</div>`;
+
+            // Auto-limpiar después de 5 segundos (solo errores)
+            if (tipo === 'error') {
+                setTimeout(() => {
+                    mensajeDiv.innerHTML = '';
+                }, 5000);
+            }
+        }
+    </script>
+</body>
+
+</html>

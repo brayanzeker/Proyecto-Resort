@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Costa Resort - Test Suite</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 20px;
+        }
+
+        .test-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .test-card h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 18px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .test-item {
+            margin-bottom: 15px;
+            padding: 12px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border-left: 4px solid #e0e0e0;
+        }
+
+        .test-item.success {
+            border-left-color: #10b981;
+            background: #f0fdf4;
+        }
+
+        .test-item.error {
+            border-left-color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .test-item.warning {
+            border-left-color: #f59e0b;
+            background: #fffbeb;
+        }
+
+        .test-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .test-result {
+            font-size: 13px;
+            color: #666;
+            font-family: 'Courier New', monospace;
+        }
+
+        .test-status {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .status-pass {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-fail {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status-warn {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .btn-run {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-run:hover {
+            background: #764ba2;
+        }
+
+        .btn-clear {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-clear:hover {
+            background: #d0d0d0;
+        }
+
+        .btn-reset {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-reset:hover {
+            background: #dc2626;
+        }
+
+        .console {
+            background: #1e1e1e;
+            color: #0f0;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+            margin-top: 20px;
+        }
+
+        .console-line {
+            margin: 5px 0;
+            line-height: 1.4;
+        }
+
+        .console-error {
+            color: #ff6b6b;
+        }
+
+        .console-success {
+            color: #51cf66;
+        }
+
+        .console-info {
+            color: #74c0fc;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            .test-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .test-card {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🏨 Costa Resort - Suite de Pruebas</h1>
+            <p class="subtitle">Verificación del sistema de autenticación y datos</p>
+        </div>
+
+        <!-- Test Cards -->
+        <div class="test-grid">
+            <!-- Autenticación -->
+            <div class="test-card">
+                <h2>🔐 Sistema de Autenticación</h2>
+                <div class="button-group">
+                    <button class="btn btn-run" onclick="testAuth()">Ejecutar Tests</button>
+                    <button class="btn btn-clear" onclick="clearResults('auth')">Limpiar</button>
+                </div>
+                <div id="auth-results"></div>
+            </div>
+
+            <!-- Datos -->
+            <div class="test-card">
+                <h2>📊 Sistema de Datos</h2>
+                <div class="button-group">
+                    <button class="btn btn-run" onclick="testData()">Ejecutar Tests</button>
+                    <button class="btn btn-clear" onclick="clearResults('data')">Limpiar</button>
+                </div>
+                <div id="data-results"></div>
+            </div>
+
+            <!-- localStorage -->
+            <div class="test-card">
+                <h2>💾 localStorage</h2>
+                <div class="button-group">
+                    <button class="btn btn-run" onclick="testStorage()">Verificar</button>
+                    <button class="btn btn-reset" onclick="resetStorage()">Resetear</button>
+                </div>
+                <div id="storage-results"></div>
+            </div>
+
+            <!-- Validaciones -->
+            <div class="test-card">
+                <h2>✓ Validaciones</h2>
+                <div class="button-group">
+                    <button class="btn btn-run" onclick="testValidations()">Ejecutar Tests</button>
+                    <button class="btn btn-clear" onclick="clearResults('validations')">Limpiar</button>
+                </div>
+                <div id="validations-results"></div>
+            </div>
+
+            <!-- Acceso -->
+            <div class="test-card">
+                <h2>🔐 Control de Acceso</h2>
+                <div class="button-group">
+                    <button class="btn btn-run" onclick="testAccess()">Ejecutar Tests</button>
+                    <button class="btn btn-clear" onclick="clearResults('access')">Limpiar</button>
+                </div>
+                <div id="access-results"></div>
+            </div>
+
+            <!-- Flujo Completo -->
+            <div class="test-card">
+                <h2>🔄 Flujo Completo</h2>
+                <div class="button-group">
+                    <button class="btn btn-run" onclick="testCompleteFlow()">Ejecutar Test</button>
+                    <button class="btn btn-clear" onclick="clearResults('workflow')">Limpiar</button>
+                </div>
+                <div id="workflow-results"></div>
+            </div>
+
+            <!-- Consola Global -->
+            <div class="test-card" style="grid-column: 1 / -1;">
+                <h2>📋 Consola de Pruebas</h2>
+                <div class="button-group">
+                    <button class="btn btn-run" onclick="runAllTests()">EJECUTAR TODOS LOS TESTS</button>
+                    <button class="btn btn-reset" onclick="clearAllResults()">Limpiar Todo</button>
+                </div>
+                <div class="console" id="console">
+                    <div class="console-line console-info">// Consola de pruebas lista...</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Suite de pruebas para Costa Resort - Sistema de Autenticación y Reservas</p>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="dataModel.js"></script>
+    <script>
+        // ============ UTILIDADES ============
+
+        function log(msg, type = 'info') {
+            const console = document.getElementById('console');
+            const line = document.createElement('div');
+            line.className = `console-line console-${type}`;
+            line.textContent = `[${new Date().toLocaleTimeString('es-ES')}] ${msg}`;
+            console.appendChild(line);
+            console.scrollTop = console.scrollHeight;
+        }
+
+        function addResult(containerId, name, passed, message) {
+            const container = document.getElementById(containerId);
+            const item = document.createElement('div');
+            item.className = `test-item ${passed ? 'success' : 'error'}`;
+            item.innerHTML = `
+                <div class="test-name">
+                    ${passed ? '✓' : '✗'} ${name}
+                    <span class="test-status ${passed ? 'status-pass' : 'status-fail'}">
+                        ${passed ? 'PASS' : 'FAIL'}
+                    </span>
+                </div>
+                <div class="test-result">${message}</div>
+            `;
+            container.appendChild(item);
+        }
+
+        function clearResults(id) {
+            document.getElementById(id + '-results').innerHTML = '';
+        }
+
+        function clearAllResults() {
+            document.querySelectorAll('[id$="-results"]').forEach(el => el.innerHTML = '');
+            document.getElementById('console').innerHTML = '<div class="console-line console-info">// Consola limpiada...</div>';
+        }
+
+        function resetStorage() {
+            if (confirm('⚠️ Esto eliminará TODOS los datos de localStorage. ¿Estás seguro?')) {
+                localStorage.clear();
+                inicializarAutenticacion();
+                log('localStorage ha sido reseteado', 'success');
+                testStorage();
+            }
+        }
+
+        // ============ TESTS ============
+
+        function testAuth() {
+            log('Iniciando tests de autenticación...', 'info');
+
+            const container = 'auth-results';
+            clearResults('auth');
+
+            // Test 1: Inicialización
+            try {
+                inicializarAutenticacion();
+                addResult(container, 'Inicialización', true, 'localStorage preparado correctamente');
+                log('✓ Autenticación inicializada', 'success');
+            } catch (e) {
+                addResult(container, 'Inicialización', false, e.message);
+                log('✗ Error en inicialización: ' + e.message, 'error');
+            }
+
+            // Test 2: Registro
+            try {
+                const resultado = registrarUsuario('Test User', 'test@email.com', 'TestPass123', 'cliente');
+                const passed = resultado.success;
+                addResult(container, 'Registro de Usuario', passed,
+                    passed ? 'Usuario registrado: ' + resultado.usuario.nombre : resultado.mensaje);
+                log(passed ? '✓ Registro exitoso' : '✗ Fallo en registro', passed ? 'success' : 'error');
+            } catch (e) {
+                addResult(container, 'Registro de Usuario', false, e.message);
+                log('✗ Error en registro: ' + e.message, 'error');
+            }
+
+            // Test 3: Login
+            try {
+                const resultado = iniciarSesion('test@email.com', 'TestPass123');
+                const passed = resultado.success;
+                addResult(container, 'Inicio de Sesión', passed,
+                    passed ? 'Sesión iniciada: ' + resultado.usuario.nombre : resultado.mensaje);
+                log(passed ? '✓ Login exitoso' : '✗ Fallo en login', passed ? 'success' : 'error');
+            } catch (e) {
+                addResult(container, 'Inicio de Sesión', false, e.message);
+                log('✗ Error en login: ' + e.message, 'error');
+            }
+
+            // Test 4: Verificar Sesión
+            try {
+                const activa = estaSesionActiva();
+                addResult(container, 'Sesión Activa', activa,
+                    activa ? 'Usuario logueado: ' + obtenerUsuarioActual().nombre : 'No hay sesión');
+                log(activa ? '✓ Sesión activa' : '✗ Sin sesión', activa ? 'success' : 'error');
+            } catch (e) {
+                addResult(container, 'Sesión Activa', false, e.message);
+            }
+
+            // Test 5: Logout
+            try {
+                cerrarSesion();
+                const activa = estaSesionActiva();
+                addResult(container, 'Logout', !activa,
+                    !activa ? 'Sesión cerrada correctamente' : 'Aún hay sesión activa');
+                log(!activa ? '✓ Logout exitoso' : '✗ Fallo en logout', !activa ? 'success' : 'error');
+            } catch (e) {
+                addResult(container, 'Logout', false, e.message);
+            }
+        }
+
+        function testData() {
+            log('Iniciando tests de datos...', 'info');
+
+            const container = 'data-results';
+            clearResults('data');
+
+            try {
+                // Test 1: Crear usuario con dataModel
+                const usuario = crearUsuario('Juan García', 'juan@email.com', 'Password123', 'cliente');
+                addResult(container, 'Crear Usuario', usuario.id !== undefined,
+                    'Usuario creado: ' + usuario.id);
+                log('✓ Usuario creado con ID: ' + usuario.id, 'success');
+
+                // Test 2: Obtener usuarios
+                const usuarios = obtenerUsuarios();
+                addResult(container, 'Obtener Usuarios', usuarios.length > 0,
+                    'Total usuarios: ' + usuarios.length);
+                log('✓ Usuarios obtenidos: ' + usuarios.length, 'success');
+
+                // Test 3: Crear reserva
+                const usuario1 = usuarios[0];
+                const reserva = crearReserva(usuario1.id, 'doble', '2026-03-15', '2026-03-18', 450.00, 'Test');
+                addResult(container, 'Crear Reserva', reserva.id !== undefined,
+                    'Reserva creada: ' + reserva.id);
+                log('✓ Reserva creada con ID: ' + reserva.id, 'success');
+
+                // Test 4: Obtener reservas
+                const reservas = obtenerReservas();
+                addResult(container, 'Obtener Reservas', reservas.length > 0,
+                    'Total reservas: ' + reservas.length);
+                log('✓ Reservas obtenidas: ' + reservas.length, 'success');
+
+                // Test 5: Verificar relación
+                const reservasDelUsuario = reservas.filter(r => r.usuarioId === usuario1.id);
+                addResult(container, 'Relación Usuario-Reserva', reservasDelUsuario.length > 0,
+                    'Reservas del usuario: ' + reservasDelUsuario.length);
+                log('✓ Relación verificada', 'success');
+
+            } catch (e) {
+                addResult(container, 'Tests de Datos', false, e.message);
+                log('✗ Error: ' + e.message, 'error');
+            }
+        }
+
+        function testStorage() {
+            log('Verificando localStorage...', 'info');
+
+            const container = 'storage-results';
+            clearResults('storage');
+
+            try {
+                const usuarios = localStorage.getItem('usuarios');
+                addResult(container, 'Usuarios en Storage', usuarios !== null,
+                    usuarios ? 'Size: ' + usuarios.length + ' bytes' : 'No almacenado');
+
+                const usuarioActual = localStorage.getItem('usuarioActual');
+                addResult(container, 'Usuario Actual', usuarioActual !== null,
+                    usuarioActual ? usuarioActual.substring(0, 50) + '...' : 'null');
+
+                const contadores = localStorage.getItem('contadores');
+                addResult(container, 'Contadores', contadores !== null,
+                    contadores || 'No almacenado');
+
+                const reservas = localStorage.getItem('reservas');
+                addResult(container, 'Reservas en Storage', reservas !== null,
+                    reservas ? 'Size: ' + reservas.length + ' bytes' : 'No almacenado');
+
+                const totalSize = (usuarios?.length || 0) + (usuarioActual?.length || 0) +
+                    (contadores?.length || 0) + (reservas?.length || 0);
+                addResult(container, 'Tamaño Total', true, totalSize + ' bytes');
+
+                log('✓ localStorage verificado correctamente', 'success');
+            } catch (e) {
+                addResult(container, 'Storage', false, e.message);
+                log('✗ Error: ' + e.message, 'error');
+            }
+        }
+
+        function testValidations() {
+            log('Ejecutando tests de validaciones...', 'info');
+
+            const container = 'validations-results';
+            clearResults('validations');
+
+            // Test emails
+            const emails = [
+                { email: 'correo@ejemplo.com', expected: true },
+                { email: 'invalid.email', expected: false },
+                { email: '@ejemplo.com', expected: false },
+                { email: 'correo@', expected: false }
+            ];
+
+            emails.forEach(test => {
+                const resultado = validarEmail(test.email);
+                addResult(container, 'Email: ' + test.email, resultado === test.expected,
+                    resultado ? 'Válido' : 'Inválido');
+            });
+
+            // Test contraseñas
+            const passwords = [
+                { pass: 'Pass123', expected: 'media' },
+                { pass: 'Pa', expected: 'débil' },
+                { pass: 'StrongPass123!', expected: 'fuerte' }
+            ];
+
+            passwords.forEach(test => {
+                const resultado = evaluarSeguridad(test.pass);
+                const ok = resultado.fortaleza === test.expected;
+                addResult(container, 'Password: ' + test.pass, ok,
+                    resultado.fortaleza + ' - ' + (resultado.mensajes.join(', ') || 'OK'));
+            });
+
+            log('✓ Tests de validación completados', 'success');
+        }
+
+        function testAccess() {
+            log('Probando control de acceso...', 'info');
+
+            const container = 'access-results';
+            clearResults('access');
+
+            try {
+                // Test 1: Sin sesión
+                cerrarSesion();
+                const sinSesion = !estaSesionActiva();
+                addResult(container, 'Sin Sesión', sinSesion,
+                    sinSesion ? 'Correcto: no hay acceso' : 'Error: hay sesión');
+
+                // Test 2: Con sesión
+                registrarUsuario('Access Test', 'access@test.com', 'TestPass123', 'cliente');
+                iniciarSesion('access@test.com', 'TestPass123');
+                const conSesion = estaSesionActiva();
+                addResult(container, 'Con Sesión', conSesion,
+                    conSesion ? 'Correcto: tiene acceso' : 'Error: sin acceso');
+
+                // Test 3: Usuario Actual
+                const usuario = obtenerUsuarioActual();
+                const tieneUsuario = usuario !== null && usuario.id !== undefined;
+                addResult(container, 'Usuario Actual', tieneUsuario,
+                    tieneUsuario ? 'Usuario: ' + usuario.nombre : 'Sin usuario');
+
+                log('✓ Control de acceso verificado', 'success');
+            } catch (e) {
+                addResult(container, 'Acceso', false, e.message);
+                log('✗ Error: ' + e.message, 'error');
+            }
+        }
+
+        function testCompleteFlow() {
+            log('Ejecutando flujo completo...', 'info');
+
+            const container = 'workflow-results';
+            clearResults('workflow');
+
+            try {
+                // 1. Limpiar y inicializar
+                localStorage.clear();
+                inicializarAutenticacion();
+                addResult(container, 'Paso 1: Inicialización', true, '✓ Sistema preparado');
+
+                // 2. Registrar usuario
+                const reg = registrarUsuario('Juan García', 'juan@flow.com', 'FlowPass123', 'cliente');
+                addResult(container, 'Paso 2: Registro', reg.success, '✓ Usuario registrado');
+
+                // 3. Login
+                const login = iniciarSesion('juan@flow.com', 'FlowPass123');
+                addResult(container, 'Paso 3: Login', login.success, '✓ Sesión iniciada');
+
+                // 4. Crear reserva
+                const usuario = obtenerUsuarios()[0];
+                const reserva = crearReserva(usuario.id, 'suite', '2026-04-01', '2026-04-05', 1200, 'Flujo test');
+                addResult(container, 'Paso 4: Reserva', reserva.id !== undefined, '✓ Reserva creada');
+
+                // 5. Logout
+                cerrarSesion();
+                const logout = !estaSesionActiva();
+                addResult(container, 'Paso 5: Logout', logout, '✓ Sesión cerrada');
+
+                log('✓ Flujo completo ejecutado exitosamente', 'success');
+            } catch (e) {
+                addResult(container, 'Flujo Completo', false, e.message);
+                log('✗ Error: ' + e.message, 'error');
+            }
+        }
+
+        function runAllTests() {
+            log('================================', 'info');
+            log('EJECUTANDO SUITE COMPLETA DE TESTS', 'info');
+            log('================================', 'info');
+
+            testAuth();
+            setTimeout(() => testData(), 500);
+            setTimeout(() => testValidations(), 1000);
+            setTimeout(() => testStorage(), 1500);
+            setTimeout(() => testAccess(), 2000);
+            setTimeout(() => testCompleteFlow(), 2500);
+
+            setTimeout(() => {
+                log('================================', 'info');
+                log('SUITE DE TESTS COMPLETADA', 'success');
+                log('================================', 'info');
+            }, 3000);
+        }
+
+        // Inicializar al cargar
+        window.addEventListener('DOMContentLoaded', function () {
+            inicializarAutenticacion();
+            log('Sistema listo para pruebas', 'success');
+        });
+    </script>
+</body>
+
+</html>

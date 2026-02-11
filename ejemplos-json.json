@@ -1,0 +1,90 @@
+{
+  "titulo": "EJEMPLOS JSON - SISTEMA DE RESERVAS DE HOTEL",
+  "descripcion": "Estos son ejemplos de cómo se guardan los datos en localStorage",
+
+  "ejemplo_usuarios": [
+    {
+      "id": "usr_001",
+      "nombre": "Juan García López",
+      "correo": "juan.garcia@email.com",
+      "contraseña": "hashedPassword123",
+      "rol": "cliente",
+      "fechaRegistro": "2026-02-10T09:30:00Z",
+      "activo": true
+    },
+    {
+      "id": "usr_002",
+      "nombre": "María Rodríguez",
+      "correo": "maria.rodriguez@email.com",
+      "contraseña": "hashedPassword456",
+      "rol": "cliente",
+      "fechaRegistro": "2026-02-11T14:15:00Z",
+      "activo": true
+    },
+    {
+      "id": "usr_003",
+      "nombre": "Carlos Admin",
+      "correo": "admin@hotel.com",
+      "contraseña": "hashedAdminPass789",
+      "rol": "admin",
+      "fechaRegistro": "2026-01-01T08:00:00Z",
+      "activo": true
+    }
+  ],
+
+  "ejemplo_reservas": [
+    {
+      "id": "res_001",
+      "usuarioId": "usr_001",
+      "tipoHabitacion": "doble",
+      "fechaEntrada": "2026-03-15",
+      "fechaSalida": "2026-03-18",
+      "precio": 450.00,
+      "estado": "confirmada",
+      "fechaReserva": "2026-02-10T10:30:00Z",
+      "notas": "Requiere colchón extra"
+    },
+    {
+      "id": "res_002",
+      "usuarioId": "usr_002",
+      "tipoHabitacion": "suite",
+      "fechaEntrada": "2026-03-20",
+      "fechaSalida": "2026-03-25",
+      "precio": 1200.00,
+      "estado": "confirmada",
+      "fechaReserva": "2026-02-08T16:45:00Z",
+      "notas": "Vista al mar solicitada"
+    },
+    {
+      "id": "res_003",
+      "usuarioId": "usr_001",
+      "tipoHabitacion": "simple",
+      "fechaEntrada": "2026-04-01",
+      "fechaSalida": "2026-04-03",
+      "precio": 200.00,
+      "estado": "pendiente",
+      "fechaReserva": "2026-02-11T11:20:00Z",
+      "notas": ""
+    },
+    {
+      "id": "res_004",
+      "usuarioId": "usr_002",
+      "tipoHabitacion": "deluxe",
+      "fechaEntrada": "2026-02-25",
+      "fechaSalida": "2026-02-27",
+      "precio": 600.00,
+      "estado": "cancelada",
+      "fechaReserva": "2026-02-05T09:00:00Z",
+      "notas": "Cancelada sin costo"
+    }
+  ],
+
+  "ejemplo_localStorage": {
+    "usuarios": "[{\"id\":\"usr_001\",\"nombre\":\"Juan García López\",\"correo\":\"juan.garcia@email.com\",\"contraseña\":\"hashedPassword123\",\"rol\":\"cliente\",\"fechaRegistro\":\"2026-02-10T09:30:00Z\",\"activo\":true}]",
+    "reservas": "[{\"id\":\"res_001\",\"usuarioId\":\"usr_001\",\"tipoHabitacion\":\"doble\",\"fechaEntrada\":\"2026-03-15\",\"fechaSalida\":\"2026-03-18\",\"precio\":450.00,\"estado\":\"confirmada\",\"fechaReserva\":\"2026-02-10T10:30:00Z\",\"notas\":\"Requiere colchón extra\"}]",
+    "usuarioActual": "{\"id\":\"usr_001\",\"nombre\":\"Juan García López\",\"correo\":\"juan.garcia@email.com\",\"rol\":\"cliente\",\"activo\":true}",
+    "contadores": "{\"proximoUsuarioId\":4,\"proximoReservaId\":5}"
+  },
+
+  "nota_importante": "Cada clave en localStorage guarda un STRING con formato JSON. Para usar los datos, siempre debes hacer JSON.parse() para convertir a objeto JavaScript."
+}
